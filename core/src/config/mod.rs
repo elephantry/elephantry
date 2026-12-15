@@ -79,6 +79,9 @@ pub struct Config {
     pub oauth_issuer: Option<String>,
     #[cfg(feature = "pg18")]
     pub oauth_scope: Option<String>,
+    #[envir(name = "PGOAUTHCAFILE")]
+    #[cfg(feature = "pg19")]
+    pub oauth_ca_file: Option<String>,
     #[envir(name = "PGPASSFILE")]
     pub passfile: Option<String>,
     #[envir(name = "PGPASSWORD")]
@@ -199,6 +202,8 @@ impl std::fmt::Display for Config {
         display!(f, self.oauth_issuer);
         #[cfg(feature = "pg18")]
         display!(f, self.oauth_scope);
+        #[cfg(feature = "pg19")]
+        display!(f, self.oauth_ca_file);
         display!(f, self.passfile);
         display!(f, self.password);
         display!(f, self.port);
@@ -242,7 +247,7 @@ impl std::str::FromStr for Config {
     type Err = crate::Error;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let conninfo = libpq::connection::Info::from(s)?;
+        let conninfo = libpq::connection::Info::parse(s)?;
 
         conninfo.try_into()
     }
