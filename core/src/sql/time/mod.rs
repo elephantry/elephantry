@@ -104,25 +104,15 @@ impl crate::FromSql for TimeTz {
      * https://github.com/postgres/postgres/blob/REL_12_0/src/backend/utils/adt/date.c#L1971
      */
     fn from_text(ty: &crate::pq::Type, raw: Option<&str>) -> crate::Result<Self> {
-        let value = crate::from_sql::not_null(raw)?;
+        let (time, tz) = parse_timetz::<Self>(ty, raw)?;
 
-        let Some(x) = value.find(['+', '-']) else {
-            return Err(Self::error(ty, raw));
-        };
+        let time_format = time::macros::format_description!("[hour]:[minute]:[second]");
+        let tz_format = time::macros::format_description!("[offset_hour][offset_minute]");
 
-        let format = time::macros::format_description!("[hour]:[minute]:[second]");
-        let time = Time::parse(&value[0..x], &format).map_err(|_| Self::error(ty, raw))?;
-
-        let mut tz = value[x..].replace(':', "");
-
-        if tz.len() == 3 {
-            tz.push_str("00");
-        }
-
-        let format = time::macros::format_description!("[offset_hour][offset_minute]");
-        let timezone = Timezone::parse(&tz, &format).map_err(|_| Self::error(ty, raw))?;
-
-        Ok((time, timezone))
+        Ok((
+            Time::parse(time, &time_format).map_err(|_| Self::error(ty, raw))?,
+            Timezone::parse(&tz.replace(':', ""), &tz_format).map_err(|_| Self::error(ty, raw))?,
+        ))
     }
 
     /*
@@ -142,6 +132,25 @@ impl crate::FromSql for TimeTz {
 
 #[cfg(feature = "time")]
 impl crate::entity::Simple for TimeTz {}
+
+fn parse_timetz<'a, T: crate::FromSql>(
+    ty: &crate::pq::Type,
+    raw: Option<&'a str>,
+) -> crate::Result<(&'a str, String)> {
+    let value = crate::from_sql::not_null(raw)?;
+
+    let x = value.find(['+', '-']).ok_or_else(|| T::error(ty, raw))?;
+
+    let time = &value[0..x];
+
+    let mut tz = value[x..].to_string();
+
+    if tz.len() == 3 {
+        tz.push_str("00");
+    }
+
+    Ok((time, tz))
+}
 
 #[cfg(all(test, feature = "time"))]
 mod test {

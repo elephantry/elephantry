@@ -82,23 +82,12 @@ impl crate::FromSql for TimeTz {
      * https://github.com/postgres/postgres/blob/REL_12_0/src/backend/utils/adt/date.c#L1971
      */
     fn from_text(ty: &crate::pq::Type, raw: Option<&str>) -> crate::Result<Self> {
-        let value = crate::from_sql::not_null(raw)?;
+        let (time, tz) = super::parse_timetz::<Self>(ty, raw)?;
 
-        let Some(x) = value.find(['+', '-']) else {
-            return Err(Self::error(ty, raw));
-        };
-
-        let time = value[0..x].parse().map_err(|_| Self::error(ty, raw))?;
-
-        let mut tz = value[x..].replace(':', "");
-
-        if tz.len() == 3 {
-            tz.push_str("00");
-        }
-
-        let offset = parse_offset(&tz).ok_or_else(|| Self::error(ty, raw))?;
-
-        Ok((time, offset))
+        Ok((
+            time.parse().map_err(|_| Self::error(ty, raw))?,
+            parse_offset(&tz).ok_or_else(|| Self::error(ty, raw))?,
+        ))
     }
 
     /*

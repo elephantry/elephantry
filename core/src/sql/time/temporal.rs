@@ -91,22 +91,12 @@ impl crate::FromSql for TimeTz {
      * https://github.com/postgres/postgres/blob/REL_12_0/src/backend/utils/adt/date.c#L1971
      */
     fn from_text(ty: &crate::pq::Type, raw: Option<&str>) -> crate::Result<Self> {
-        let value = crate::from_sql::not_null(raw)?;
+        let (time, tz) = super::parse_timetz::<Self>(ty, raw)?;
 
-        let x = value.find(['+', '-']).ok_or_else(|| Self::error(ty, raw))?;
-
-        let time = temporal::PlainTime::from_utf8(value[0..x].as_bytes())
-            .map_err(|_| Self::error(ty, raw))?;
-
-        let mut tz = value[x..].to_string();
-
-        if tz.len() == 3 {
-            tz.push_str("00");
-        }
-
-        let timezone = tz.parse().map_err(|_| Self::error(ty, raw))?;
-
-        Ok((time, timezone))
+        Ok((
+            temporal::PlainTime::from_utf8(time.as_bytes()).map_err(|_| Self::error(ty, raw))?,
+            tz.parse().map_err(|_| Self::error(ty, raw))?,
+        ))
     }
 
     /*
