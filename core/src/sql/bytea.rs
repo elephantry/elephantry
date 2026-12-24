@@ -130,10 +130,10 @@ mod test {
         for output in ["escape", "hex"] {
             connection.execute(&format!("set bytea_output = '{output}'"))?;
 
-            crate::testing::to_text(connection, "bytea", &tests)?;
-            crate::testing::to_binary(connection, "bytea", &tests)?;
-            crate::testing::from_text(connection, "bytea", &tests)?;
-            crate::testing::from_binary(connection, "bytea", &tests)?;
+            crate::testing::to_text(connection, "bytea", &tests, std::cmp::PartialEq::eq)?;
+            crate::testing::to_binary(connection, "bytea", &tests, std::cmp::PartialEq::eq)?;
+            crate::testing::from_text(connection, "bytea", &tests, std::cmp::PartialEq::eq)?;
+            crate::testing::from_binary(connection, "bytea", &tests, std::cmp::PartialEq::eq)?;
         }
 
         Ok(())

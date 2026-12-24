@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+
+- Custom comparison function for testring macro;
+
 ### Changed
 
 - rocket_sync_db_pools 0.2;
