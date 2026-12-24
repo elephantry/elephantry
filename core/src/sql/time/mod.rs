@@ -2,6 +2,8 @@
 mod chrono;
 #[cfg(feature = "jiff")]
 mod jiff;
+#[cfg(feature = "temporal")]
+mod temporal;
 
 /**
  * Rust type for

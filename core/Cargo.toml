@@ -95,6 +95,10 @@ features = ["derive"]
 version = "1.0"
 optional = true
 
+[dependencies.temporal]
+version = "1.0"
+optional = true
+
 [dependencies.time]
 version = "0.3"
 features = ["macros", "parsing"]
@@ -161,6 +165,7 @@ serde = [
     "uuid?/serde",
 ]
 testing = []
+temporal = ["dep:temporal", "elephantry-derive/temporal"]
 time = ["dep:time", "elephantry-derive/time"]
 uuid = ["dep:uuid", "elephantry-derive/uuid"]
 xml = ["xmltree", "elephantry-derive/xml"]
@@ -234,6 +239,6 @@ required-features = ["testing"]
 doc-scrape-examples = true
 
 [package.metadata.docs.rs]
-features = ["all-types", "config", "inspect", "jiff", "pg16", "rocket", "serde", "testing"]
+features = ["all-types", "config", "inspect", "jiff", "pg16", "rocket", "serde", "temporal", "testing"]
 cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
 rustdoc-args = ["--cfg", "docsrs"]

@@ -67,7 +67,8 @@ elephantry.delete_where::<Model>("deleted = $1", &[&true])?;
     connection pool;
 - `rocket` — adds support for
     [rocket](https://rocket.rs/v0.4/guide/state/#databases) web framewok;
-- `serde` — adds support for de/serialization via [serde](https://serde.rs/).
+- `serde` — adds support for de/serialization via [serde](https://serde.rs/);
+- `temporal` — add support for [temporal](https://crates.io/crates/temporal) crate.
 
 ### Types
 

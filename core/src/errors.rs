@@ -77,6 +77,10 @@ pub enum Error {
     /** SQL error */
     #[error("{}", .0.error_message().unwrap().unwrap_or_else(|| "Unknow SQL error".to_string()))]
     Sql(crate::pq::Result),
+    /** Temporal error */
+    #[cfg(feature = "temporal")]
+    #[error("{0}")]
+    Temporal(#[from] temporal::TemporalError),
     /** Unable to transform a rust value to SQL */
     #[error("Invalid convertion from {} to {rust_type}: {message}", .pg_type.name)]
     ToSql {

@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Custom comparison function for testring macro;
+- Support [temporal](https://crates.io/crates/temporal) crate for date and time types;
 
 ### Changed
 

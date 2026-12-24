@@ -112,6 +112,8 @@ pub(crate) fn check_type(ty: &syn::Type) -> syn::Result<()> {
         "net",
         #[cfg(feature = "numeric")]
         "numeric",
+        #[cfg(feature = "temporal")]
+        "temporal",
         #[cfg(feature = "time")]
         "time",
         #[cfg(feature = "uuid")]
@@ -158,6 +160,10 @@ pub(crate) fn check_type(ty: &syn::Type) -> syn::Result<()> {
         ("net", "std::net::IpAddr"),
         ("numeric", "bigdecimal::BigDecimal"),
         ("numeric", "elephantry::Numeric"),
+        ("temporal", "temporal::PlainDate"),
+        ("temporal", "temporal::PlainDateTime"),
+        ("temporal", "temporal::PlainTime"),
+        ("temporal", "temporal::ZonedDateTime"),
         ("time", "elephantry::Time"),
         ("time", "elephantry::TimeTz"),
         ("uuid", "uuid::Uuid"),
