@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - rocket_sync_db_pools 0.2;
+- `Connection::escape_identifier` is now public;
 
 ## [6.0.0] - 2026-11-16
 

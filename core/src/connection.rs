@@ -82,7 +82,10 @@ impl Connection {
         Ok(status)
     }
 
-    pub(crate) fn escape_identifier(&self, str: &str) -> crate::Result<String> {
+    /**
+     * Escape a string for use as an SQL identifier, such as a table, column, or function name.
+     */
+    pub fn escape_identifier(&self, str: &str) -> crate::Result<String> {
         self.connection
             .lock()
             .map_err(|e| crate::Error::Mutex(e.to_string()))?
