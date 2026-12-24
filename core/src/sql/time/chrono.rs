@@ -99,7 +99,7 @@ impl crate::FromSql for TimeTz {
             tz.push_str("00");
         }
 
-        let timezone = std::str::FromStr::from_str(&tz).map_err(|_| Self::error(ty, raw))?;
+        let timezone = tz.parse().map_err(|_| Self::error(ty, raw))?;
 
         Ok((time, timezone))
     }
