@@ -1,7 +1,5 @@
-#[cfg_attr(docsrs, doc(cfg(feature = "chrono")))]
 pub type TimeTz = (chrono::NaiveTime, chrono::FixedOffset);
 
-#[cfg_attr(docsrs, doc(cfg(feature = "chrono")))]
 impl crate::ToSql for chrono::NaiveTime {
     fn ty(&self) -> crate::pq::Type {
         crate::pq::types::TIME
@@ -32,7 +30,6 @@ impl crate::ToSql for chrono::NaiveTime {
     }
 }
 
-#[cfg_attr(docsrs, doc(cfg(feature = "chrono")))]
 impl crate::FromSql for chrono::NaiveTime {
     /*
      * https://github.com/postgres/postgres/blob/REL_12_0/src/backend/utils/adt/date.c#L1170
@@ -52,10 +49,8 @@ impl crate::FromSql for chrono::NaiveTime {
     }
 }
 
-#[cfg_attr(docsrs, doc(cfg(feature = "chrono")))]
 impl crate::entity::Simple for chrono::NaiveTime {}
 
-#[cfg_attr(docsrs, doc(cfg(feature = "chrono")))]
 impl crate::ToSql for TimeTz {
     fn ty(&self) -> crate::pq::Type {
         crate::pq::types::TIMETZ
@@ -80,7 +75,6 @@ impl crate::ToSql for TimeTz {
     }
 }
 
-#[cfg_attr(docsrs, doc(cfg(feature = "chrono")))]
 impl crate::FromSql for TimeTz {
     /*
      * https://github.com/postgres/postgres/blob/REL_12_0/src/backend/utils/adt/date.c#L1971
@@ -110,7 +104,6 @@ impl crate::FromSql for TimeTz {
     }
 }
 
-#[cfg_attr(docsrs, doc(cfg(feature = "chrono")))]
 impl crate::entity::Simple for TimeTz {}
 
 #[cfg(test)]
