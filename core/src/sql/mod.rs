@@ -5,7 +5,6 @@ mod array;
 #[cfg(feature = "bit")]
 mod bit;
 mod bytea;
-#[cfg(any(feature = "chrono", feature = "jiff"))]
 mod date;
 #[cfg(feature = "geo")]
 mod geo;
@@ -25,15 +24,12 @@ mod net;
 #[cfg(feature = "numeric")]
 mod numeric;
 mod range;
-#[cfg(any(feature = "time", feature = "chrono", feature = "jiff"))]
 mod time;
 #[cfg(feature = "uuid")]
 mod uuid;
 #[cfg(feature = "xml")]
 mod xml;
 
-#[cfg(feature = "time")]
-pub use self::time::*;
 pub use array::*;
 #[cfg(feature = "bit")]
 pub use bit::*;
@@ -57,6 +53,7 @@ pub use multirange::*;
 pub use net::*;
 #[cfg(feature = "numeric")]
 pub use numeric::*;
+pub use time::*;
 #[cfg(feature = "uuid")]
 pub use uuid::*;
 #[cfg(feature = "xml")]
