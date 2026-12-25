@@ -239,6 +239,6 @@ required-features = ["testing"]
 doc-scrape-examples = true
 
 [package.metadata.docs.rs]
-features = ["all-types", "config", "inspect", "jiff", "pg16", "rocket", "serde", "temporal", "testing"]
+features = ["all-types", "chrono", "config", "inspect", "jiff", "pg16", "rocket", "serde", "temporal", "testing"]
 cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
 rustdoc-args = ["--cfg", "docsrs"]
